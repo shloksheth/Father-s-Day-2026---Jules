@@ -1,161 +1,134 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useGameState } from '@/hooks/useGameState';
 
-interface Card {
-  id: number;
-  content: string;
-  isFlipped: boolean;
-  isMatched: boolean;
-}
-
-const ICONS = ['❤️', '⭐', '🎁', '🎈', '🎉', '🍦', '🚗', '🚀'];
+const CARDS = [
+  '❤️', '🎁', '👑', '👔', '👟', '🕶️', '🎸', '⚽'
+];
 
 export const MemoryMatch = () => {
-  const [cards, setCards] = useState<Card[]>([]);
-  const [flippedIndices, setFlippedIndices] = useState<number[]>([]);
-  const [moves, setMoves] = useState(0);
-  const [matches, setMatches] = useState(0);
+  const [cards, setCards] = useState<string[]>([]);
+  const [flipped, setFlipped] = useState<number[]>([]);
+  const [solved, setSolved] = useState<number[]>([]);
+  const [flips, setFlips] = useState(0);
   const [timer, setTimer] = useState(0);
   const [isActive, setIsActive] = useState(false);
+  const { completeSection } = useGameState();
 
-  const initGame = useCallback(() => {
-    const duplicatedIcons = [...ICONS, ...ICONS];
-    const shuffledIcons = duplicatedIcons.sort(() => Math.random() - 0.5);
-    const initialCards = shuffledIcons.map((icon, index) => ({
-      id: index,
-      content: icon,
-      isFlipped: false,
-      isMatched: false,
-    }));
-    setCards(initialCards);
-    setFlippedIndices([]);
-    setMoves(0);
-    setMatches(0);
-    setTimer(0);
-    setIsActive(false);
+  useEffect(() => {
+    initialize();
   }, []);
 
   useEffect(() => {
-    initGame();
-  }, [initGame]);
-
-  useEffect(() => {
     let interval: any;
-    if (isActive && matches < ICONS.length) {
-      interval = setInterval(() => {
-        setTimer(prev => prev + 1);
-      }, 1000);
+    if (isActive) {
+      interval = setInterval(() => setTimer(t => t + 1), 1000);
     }
     return () => clearInterval(interval);
-  }, [isActive, matches]);
+  }, [isActive]);
 
-  const handleCardClick = (index: number) => {
+  const initialize = () => {
+    const shuffled = [...CARDS, ...CARDS]
+      .sort(() => Math.random() - 0.5);
+    setCards(shuffled);
+    setFlipped([]);
+    setSolved([]);
+    setFlips(0);
+    setTimer(0);
+    setIsActive(false);
+  };
+
+  const handleFlip = (index: number) => {
+    if (flipped.length === 2 || flipped.includes(index) || solved.includes(index)) return;
+
     if (!isActive) setIsActive(true);
-    if (cards[index].isFlipped || cards[index].isMatched || flippedIndices.length === 2) return;
 
-    const newCards = [...cards];
-    newCards[index].isFlipped = true;
-    setCards(newCards);
-
-    const newFlipped = [...flippedIndices, index];
-    setFlippedIndices(newFlipped);
+    const newFlipped = [...flipped, index];
+    setFlipped(newFlipped);
+    setFlips(f => f + 1);
 
     if (newFlipped.length === 2) {
-      setMoves(prev => prev + 1);
-      const [firstIndex, secondIndex] = newFlipped;
-      if (cards[firstIndex].content === cards[secondIndex].content) {
-        setTimeout(() => {
-          const matchedCards = [...cards];
-          matchedCards[firstIndex].isMatched = true;
-          matchedCards[secondIndex].isMatched = true;
-          setCards(matchedCards);
-          setMatches(prev => prev + 1);
-          setFlippedIndices([]);
-        }, 500);
+      if (cards[newFlipped[0]] === cards[newFlipped[1]]) {
+        setSolved(s => {
+          const updated = [...s, ...newFlipped];
+          if (updated.length === cards.length) {
+            setIsActive(false);
+            setTimeout(() => completeSection('memory'), 2000);
+          }
+          return updated;
+        });
+        setFlipped([]);
       } else {
-        setTimeout(() => {
-          const resetCards = [...cards];
-          resetCards[firstIndex].isFlipped = false;
-          resetCards[secondIndex].isFlipped = false;
-          setCards(resetCards);
-          setFlippedIndices([]);
-        }, 1000);
+        setTimeout(() => setFlipped([]), 1000);
       }
     }
   };
 
   return (
-    <section className="min-h-screen py-20 flex flex-col items-center justify-center bg-white border-t border-gray-50">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        className="text-4xl md:text-5xl font-playfair mb-8 text-center"
-      >
-        Think you can remember?
-      </motion.h2>
+    <section className="min-h-screen bg-white flex flex-col items-center justify-center py-24 px-6 border-t border-gray-50">
+      <div className="max-w-4xl w-full text-center space-y-12">
+        <div className="space-y-4">
+          <h2 className="text-4xl md:text-5xl font-playfair text-gray-900">Think you can remember?</h2>
+          <p className="text-gray-500 font-medium italic">Pairs are easier than they look.</p>
+        </div>
 
-      <div className="mb-8 flex gap-8 text-gray-500 font-inter">
-        <p>Flips: {moves}</p>
-        <p>Time: {timer}s</p>
-      </div>
+        <div className="flex justify-center gap-12 text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-8">
+          <div className="flex flex-col gap-1">
+            <span className="text-accent text-lg font-playfair">{flips}</span>
+            <span>Flips</span>
+          </div>
+          <div className="flex flex-col gap-1">
+            <span className="text-accent text-lg font-playfair">{Math.floor(timer / 60)}:{String(timer % 60).padStart(2, '0')}</span>
+            <span>Time</span>
+          </div>
+        </div>
 
-      <div className="grid grid-cols-4 gap-4 max-w-md w-full px-4">
-        {cards.map((card, index) => (
-          <motion.div
-            key={card.id}
-            className="aspect-square relative cursor-pointer"
-            style={{ perspective: 1000 }}
-            onClick={() => handleCardClick(index)}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <motion.div
-              className="w-full h-full relative"
-              style={{ transformStyle: 'preserve-3d' }}
-              animate={{ rotateY: card.isFlipped || card.isMatched ? 180 : 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="absolute inset-0 bg-white border-2 border-accent/20 flex items-center justify-center rounded-xl" style={{ backfaceVisibility: 'hidden' }}>
-                <div className="w-full h-full bg-[radial-gradient(circle_at_center,_#C9933A_1px,_transparent_1px)] bg-[size:12px_12px] opacity-20" />
-              </div>
-              <div
-                className={cn(
-                  "absolute inset-0 bg-white border-2 border-accent flex items-center justify-center rounded-xl",
-                  card.isMatched && "bg-accent/5"
-                )}
-                style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+        <div className="grid grid-cols-4 gap-4 max-w-[500px] mx-auto perspective-1000">
+          {cards.map((card, index) => {
+            const isFlipped = flipped.includes(index) || solved.includes(index);
+            return (
+              <motion.button
+                key={index}
+                onClick={() => handleFlip(index)}
+                className="relative aspect-[3/4] w-full cursor-pointer preserve-3d transition-all duration-500"
+                style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
               >
-                <span className="text-3xl">{card.content}</span>
-              </div>
-            </motion.div>
-          </motion.div>
-        ))}
-      </div>
+                {/* Back */}
+                <div className="absolute inset-0 bg-white border border-gray-100 rounded-xl shadow-sm flex items-center justify-center backface-hidden">
+                  <div className="w-full h-full m-3 border-2 border-accent/10 border-dashed rounded-lg flex items-center justify-center">
+                    <div className="w-2 h-2 bg-accent/20 rounded-full" />
+                  </div>
+                </div>
+                {/* Front */}
+                <div className={cn(
+                  "absolute inset-0 bg-white border rounded-xl shadow-sm flex items-center justify-center text-3xl backface-hidden",
+                  solved.includes(index) ? "border-accent ring-2 ring-accent/10" : "border-gray-100"
+                )} style={{ transform: 'rotateY(180deg)' }}>
+                  {card}
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
 
-      <AnimatePresence>
-        {matches === ICONS.length && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-12 flex flex-col items-center gap-4"
-          >
-            <div className="flex items-center gap-2 text-green-600 font-medium text-xl">
-              <CheckCircle2 className="w-8 h-8" />
-              <span>Perfect memory!</span>
-            </div>
-            <button
-              onClick={initGame}
-              className="px-6 py-2 border border-accent text-accent hover:bg-accent hover:text-white transition-colors rounded-full"
+        <AnimatePresence>
+          {solved.length === cards.length && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-center justify-center gap-3 text-accent font-playfair text-xl mt-8"
             >
-              Play Again
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <CheckCircle2 />
+              <span>Great memory, Dad!</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 };
+
+const cn = (...classes: any[]) => classes.filter(Boolean).join(' ');

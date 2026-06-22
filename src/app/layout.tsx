@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
+import { GameStateProvider } from "@/hooks/useGameState";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -13,8 +14,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "For Nirav - Happy Father's Day",
-  description: "A special interactive experience for a great dad.",
+  title: "For Nirav Sheth",
+  description: "A special interactive experience for a special person.",
 };
 
 export default function RootLayout({
@@ -23,12 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-inter bg-white text-gray-900 overflow-x-hidden">
-        {children}
+    <html lang="en" className="scroll-smooth">
+      <body className={`${playfair.variable} ${inter.variable} font-inter antialiased bg-white text-gray-900`}>
+        <GameStateProvider>
+          {children}
+        </GameStateProvider>
       </body>
     </html>
   );

@@ -1,96 +1,204 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { cn } from '@/lib/utils';
-
-interface Question {
-  id: number;
-  category: string;
-  type: 'mcq' | 'buzzer';
-  question: string;
-  options?: string[];
-  answer: string;
-}
-
-const DUMMY_QUESTIONS: Question[] = [
-  { id: 1, category: 'Random', type: 'buzzer', question: "What color is a blue orange?", answer: "Transparent" },
-  { id: 2, category: 'Random', type: 'mcq', question: "Who is the king of Nothing?", options: ["Me", "You", "Nirav", "Nobody"], answer: "Nobody" },
-];
-
-const REAL_QUESTIONS: Question[] = [
-  { id: 1, category: 'Marvel', type: 'buzzer', question: "What is the name of Thor's hammer?", answer: "Mjolnir" },
-  { id: 2, category: 'Marvel', type: 'buzzer', question: "Who was the first Avenger to join the team in the MCU?", answer: "Captain America" },
-  { id: 3, category: 'Marvel', type: 'buzzer', question: "What substance is Captain America's shield made of?", answer: "Vibranium" },
-  { id: 4, category: 'DC', type: 'buzzer', question: "What is the name of Batman's butler?", answer: "Alfred Pennyworth" },
-  { id: 5, category: 'DC', type: 'buzzer', question: "What is Wonder Woman's secret identity?", answer: "Diana Prince" },
-  { id: 6, category: 'Movies', type: 'buzzer', question: "In Inception, what is the 'totem' used by Cobb?", answer: "A spinning top" },
-  { id: 7, category: 'Geography', type: 'mcq', question: "Which is the largest country in the world by land area?", options: ["Canada", "China", "Russia", "USA"], answer: "Russia" },
-  { id: 8, category: 'Geography', type: 'mcq', question: "Which river is the longest in the world?", options: ["Amazon", "Nile", "Yangtze", "Mississippi"], answer: "Nile" },
-  { id: 9, category: 'Geography', type: 'mcq', question: "What is the capital of Japan?", options: ["Seoul", "Beijing", "Tokyo", "Bangkok"], answer: "Tokyo" },
-  { id: 10, category: 'Geography', type: 'mcq', question: "Mount Everest is located in which mountain range?", options: ["Andes", "Himalayas", "Rockies", "Alps"], answer: "Himalayas" },
-  { id: 11, category: 'Math', type: 'buzzer', question: "If a doctor gives you 3 pills and tells you to take one every half hour, how long will they last?", answer: "1 hour" },
-  { id: 12, category: 'Math', type: 'buzzer', question: "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost?", answer: "5 cents" },
-  { id: 13, category: 'Riddles', type: 'buzzer', question: "What has keys but no locks, and space but no rooms?", answer: "A keyboard" },
-  { id: 14, category: 'Riddles', type: 'buzzer', question: "The more of this there is, the less you see. What is it?", answer: "Darkness" },
-  { id: 15, category: 'Random', type: 'buzzer', question: "What is the chemical symbol for Gold?", answer: "Au" },
-  { id: 16, category: 'Random', type: 'buzzer', question: "How many continents are there on Earth?", answer: "7" },
-];
+import { useGameState } from '@/hooks/useGameState';
 
 export const TriviaShowdown = () => {
-  const [isRealGame, setIsRealGame] = useState(false);
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [isStarted, setIsStarted] = useState(false);
+  const [currentQuestion, setCurrentQuestion] = useState(0);
   const [scores, setScores] = useState({ p1: 0, p2: 0 });
-  const [buzzedPlayer, setBuzzedPlayer] = useState<number | null>(null);
-  const [gameOver, setGameOver] = useState(false);
-  const questions = isRealGame ? REAL_QUESTIONS : DUMMY_QUESTIONS;
-  const currentQuestion = questions[currentQuestionIndex];
+  const [buzzed, setBuzzed] = useState<'p1' | 'p2' | null>(null);
+  const [showAnswer, setShowAnswer] = useState(false);
+  const { completeSection } = useGameState();
+
+  // 3 Marvel, 2 DC, 1 Movies, 4 Geography, 2 Math, 2 Riddles, 2 Random = 16
+  const questions = [
+    { type: 'mc', category: 'Geography', q: "Which country has the most natural lakes?", a: "Canada", options: ["Russia", "Canada", "USA", "Brazil"] },
+    { type: 'mc', category: 'Geography', q: "What is the smallest country in the world?", a: "Vatican City", options: ["Monaco", "Vatican City", "Malta", "Nauru"] },
+    { type: 'mc', category: 'Geography', q: "Which desert is the largest in the world?", a: "Antarctic Desert", options: ["Sahara", "Gobi", "Antarctic Desert", "Arctic Desert"] },
+    { type: 'mc', category: 'Geography', q: "Mount Kilimanjaro is the highest point in which continent?", a: "Africa", options: ["Asia", "Africa", "South America", "Europe"] },
+
+    { type: 'buzz', category: 'Marvel', q: "What is the name of Thor's hammer?", a: "Mjolnir" },
+    { type: 'buzz', category: 'Marvel', q: "Who was the first Avenger to be introduced in the MCU?", a: "Captain America" },
+    { type: 'buzz', category: 'Marvel', q: "What is the real name of the Black Panther?", a: "T'Challa" },
+
+    { type: 'buzz', category: 'DC', q: "What is the name of Batman's butler?", a: "Alfred Pennyworth" },
+    { type: 'buzz', category: 'DC', q: "What is Wonder Woman's hidden home island called?", a: "Themyscira" },
+
+    { type: 'buzz', category: 'Movies', q: "In 'Inception', what object does Cobb use as his totem?", a: "A spinning top" },
+
+    { type: 'buzz', category: 'Math', q: "If a clock strikes 13 times, what time is it?", a: "Time to get a new clock (or 1 PM/1 AM)" },
+    { type: 'buzz', category: 'Math', q: "A bat and a ball cost $1.10. The bat costs $1.00 more than the ball. How much is the ball?", a: "5 cents" },
+
+    { type: 'buzz', category: 'Riddles', q: "What has keys but no locks, space but no room, and allows you to enter but never leave?", a: "A keyboard" },
+    { type: 'buzz', category: 'Riddles', q: "What is full of holes but still holds water?", a: "A sponge" },
+
+    { type: 'buzz', category: 'Random', q: "What is the national animal of Scotland?", a: "Unicorn" },
+    { type: 'buzz', category: 'Random', q: "Which company was originally called 'Cadabra'?", a: "Amazon" },
+  ];
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (buzzedPlayer !== null || gameOver || currentQuestion.type === 'mcq') return;
-      if (e.key.toLowerCase() === 'z') setBuzzedPlayer(1);
-      else if (e.key === '/') setBuzzedPlayer(2);
+      if (!isStarted || buzzed || showAnswer) return;
+      if (questions[currentQuestion].type !== 'buzz') return;
+
+      if (e.key.toLowerCase() === 'z') setBuzzed('p1');
+      if (e.key === '/') setBuzzed('p2');
     };
+
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [buzzedPlayer, gameOver, currentQuestion.type]);
+  }, [isStarted, buzzed, showAnswer, currentQuestion]);
 
-  const handleCorrect = () => { if (buzzedPlayer) { setScores(s => ({ ...s, [buzzedPlayer === 1 ? 'p1' : 'p2']: s[buzzedPlayer === 1 ? 'p1' : 'p2'] + 1 })); nextQuestion(); } };
-  const handleWrong = () => { if (buzzedPlayer) { setScores(s => ({ ...s, [buzzedPlayer === 1 ? 'p1' : 'p2']: s[buzzedPlayer === 1 ? 'p1' : 'p2'] - 1 })); setBuzzedPlayer(null); } };
-  const handleMCQAnswer = (option: string) => { if (option === currentQuestion.answer) { setScores(s => ({ ...s, p1: s.p1 + 1 })); nextQuestion(); } else setScores(s => ({ ...s, p1: s.p1 - 1 })); };
-  const nextQuestion = () => { setBuzzedPlayer(null); if (currentQuestionIndex < questions.length - 1) setCurrentQuestionIndex(prev => prev + 1); else setGameOver(true); };
+  const handleMC = (option: string) => {
+    if (option === questions[currentQuestion].a) {
+      // For simplicity in MC, P1 gets point if they click (it's personal play anyway)
+      setScores(s => ({ ...s, p1: s.p1 + 1 }));
+      next();
+    } else {
+      setScores(s => ({ ...s, p1: s.p1 - 1 }));
+    }
+  };
+
+  const handleBuzzerResult = (correct: boolean) => {
+    if (!buzzed) return;
+    setScores(s => ({
+      ...s,
+      [buzzed]: correct ? s[buzzed] + 1 : s[buzzed] - 1
+    }));
+    setShowAnswer(true);
+  };
+
+  const next = () => {
+    if (currentQuestion < questions.length - 1) {
+      setCurrentQuestion(c => c + 1);
+      setBuzzed(null);
+      setShowAnswer(false);
+    } else {
+      setIsStarted(false); // Game Over
+      completeSection('arcade');
+    }
+  };
+
+  if (!isStarted) {
+    return (
+      <div className="text-center space-y-8 w-full max-w-xl">
+        <button
+          onClick={() => setIsStarted(true)}
+          className="absolute top-2 left-2 w-4 h-4 opacity-0 hover:opacity-10 cursor-pointer"
+        />
+
+        <div className="space-y-4">
+          <h3 className="text-2xl font-playfair text-gray-400">Placeholder Trivia</h3>
+          <p className="text-sm text-gray-300">Nothing to see here yet. Waiting for the host...</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          {[1,2,3,4].map(i => (
+            <div key={i} className="h-12 bg-gray-50 rounded-xl animate-pulse" />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  const q = questions[currentQuestion];
 
   return (
-    <div className="relative min-h-[500px] flex flex-col items-center p-8 bg-white overflow-hidden">
-      <button onClick={() => { setIsRealGame(true); setCurrentQuestionIndex(0); setScores({p1:0, p2:0}); }} className="absolute top-0 left-0 w-4 h-4 opacity-0 cursor-default" />
-      <div className="flex justify-between w-full max-w-2xl mb-12">
-        <div className="text-center"><p className="text-sm font-bold opacity-50">NIRAV</p><p className="text-5xl font-playfair text-accent">{scores.p1}</p></div>
-        <div className="text-center"><p className="text-sm font-bold opacity-50">Q</p><p className="text-3xl">{currentQuestionIndex + 1}/{questions.length}</p></div>
-        <div className="text-center"><p className="text-sm font-bold opacity-50">SHLOK</p><p className="text-5xl font-playfair text-slate-700">{scores.p2}</p></div>
+    <div className="w-full h-full flex flex-col items-center justify-between p-8">
+      {/* Score Header */}
+      <div className="w-full flex justify-between items-center px-12">
+        <div className={cn("text-center transition-all", buzzed === 'p1' ? "scale-125 text-accent" : "text-gray-400")}>
+          <div className="text-4xl font-playfair font-bold">{scores.p1}</div>
+          <div className="text-[10px] uppercase font-bold tracking-widest">Player 1 (Z)</div>
+        </div>
+
+        <div className="text-center px-8 py-2 bg-gray-50 rounded-full border border-gray-100 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+          Question {currentQuestion + 1} / {questions.length} • {q.category}
+        </div>
+
+        <div className={cn("text-center transition-all", buzzed === 'p2' ? "scale-125 text-accent" : "text-gray-400")}>
+          <div className="text-4xl font-playfair font-bold">{scores.p2}</div>
+          <div className="text-[10px] uppercase font-bold tracking-widest">Player 2 (/)</div>
+        </div>
       </div>
-      {!gameOver ? (
-        <motion.div key={currentQuestionIndex} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-col items-center w-full max-w-3xl">
-          <span className="px-4 py-1 bg-accent/10 text-accent text-sm rounded-full mb-4 uppercase font-bold">{currentQuestion.category}</span>
-          <h3 className="text-3xl text-center font-playfair mb-12">{currentQuestion.question}</h3>
-          {currentQuestion.type === 'buzzer' ? (
-            <div className="flex gap-12">
-              <div className={cn("w-32 h-32 rounded-full border-4 flex items-center justify-center text-4xl font-bold", buzzedPlayer === 1 ? "bg-accent border-accent text-white" : "text-gray-200")}>Z</div>
-              <div className={cn("w-32 h-32 rounded-full border-4 flex items-center justify-center text-4xl font-bold", buzzedPlayer === 2 ? "bg-slate-700 border-slate-700 text-white" : "text-gray-200")}>/</div>
+
+      {/* Main Question Area */}
+      <div className="flex-1 flex flex-col items-center justify-center w-full max-w-2xl text-center space-y-12">
+        <motion.h2
+          key={currentQuestion}
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="text-3xl md:text-5xl font-playfair text-gray-900 leading-tight"
+        >
+          {q.q}
+        </motion.h2>
+
+        {q.type === 'mc' && (
+          <div className="grid grid-cols-2 gap-4 w-full">
+            {q.options?.map(opt => (
+              <button
+                key={opt}
+                onClick={() => handleMC(opt)}
+                className="py-4 px-6 bg-white border border-gray-200 rounded-2xl font-bold hover:border-accent hover:text-accent transition-all shadow-sm"
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {q.type === 'buzz' && !buzzed && (
+          <div className="space-y-4">
+            <div className="text-xs font-bold uppercase tracking-[0.3em] text-accent animate-pulse">
+              Buzzer Mode: Ready
             </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-4 w-full">
-              {currentQuestion.options?.map((o, i) => <button key={i} onClick={() => handleMCQAnswer(o)} className="p-4 border-2 rounded-xl hover:border-accent">{o}</button>)}
+            <p className="text-gray-400 text-sm">First to press their key gets to answer!</p>
+          </div>
+        )}
+
+        {buzzed && !showAnswer && (
+          <div className="space-y-8">
+            <div className="text-6xl font-bold text-accent animate-bounce">
+              {buzzed.toUpperCase()} BUZZED!
             </div>
-          )}
-          {buzzedPlayer && (
-            <div className="mt-12 flex flex-col items-center gap-4">
-              <p className="text-2xl font-bold text-accent">PLAYER {buzzedPlayer} ANSWER!</p>
-              <div className="flex gap-4"><button onClick={handleCorrect} className="px-8 py-2 bg-green-600 text-white rounded-full">Correct</button><button onClick={handleWrong} className="px-8 py-2 bg-red-600 text-white rounded-full">Wrong</button></div>
+            <div className="flex gap-4 justify-center">
+              <button
+                onClick={() => handleBuzzerResult(true)}
+                className="px-8 py-3 bg-green-500 text-white rounded-xl font-bold shadow-lg"
+              >
+                Correct
+              </button>
+              <button
+                onClick={() => handleBuzzerResult(false)}
+                className="px-8 py-3 bg-red-500 text-white rounded-xl font-bold shadow-lg"
+              >
+                Wrong
+              </button>
             </div>
-          )}
-        </motion.div>
-      ) : <div className="text-center"><h3 className="text-5xl font-playfair">GameOver</h3><p className="text-2xl">Nirav: {scores.p1} | Shlok: {scores.p2}</p></div>}
+          </div>
+        )}
+
+        {showAnswer && (
+          <motion.div
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            className="space-y-6"
+          >
+            <div className="text-sm font-bold uppercase tracking-widest text-gray-400">The Answer is:</div>
+            <div className="text-4xl font-playfair text-accent">{q.a}</div>
+            <button
+              onClick={next}
+              className="mt-4 px-12 py-3 bg-gray-900 text-white rounded-xl font-bold"
+            >
+              Next Question
+            </button>
+          </motion.div>
+        )}
+      </div>
     </div>
   );
 };
+
+const cn = (...classes: any[]) => classes.filter(Boolean).join(' ');

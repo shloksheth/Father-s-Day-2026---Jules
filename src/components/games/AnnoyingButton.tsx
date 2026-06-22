@@ -1,43 +1,94 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { cn } from '@/lib/utils';
-
-const TAUNTS = ["Nope.", "Not yet.", "You're too slow, Nirav.", "Try harder.", "Is that all you got?", "Almost!", "Missed me!", "Still too slow."];
+import { useGameState } from '@/hooks/useGameState';
 
 export const AnnoyingButton = () => {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState({ x: 0, y: 0 });
   const [attempts, setAttempts] = useState(0);
-  const [taunt, setTaunt] = useState("Click me to continue");
   const [isFrozen, setIsFrozen] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [message, setMessage] = useState("Almost done. Just click the button to continue.");
+  const { completeSection } = useGameState();
 
-  const moveButton = () => {
-    if (isFrozen || isClicked) return;
-    if (containerRef.current) {
-      const container = containerRef.current.getBoundingClientRect();
-      const newX = Math.random() * (container.width - 200) - (container.width / 2) + 100;
-      const newY = Math.random() * (container.height - 100) - (container.height / 2) + 50;
-      setPos({ x: newX, y: newY });
-      setAttempts(prev => {
-        const next = prev + 1;
-        if (next >= 12) { setIsFrozen(true); setTaunt("Fine. You got me."); }
-        else setTaunt(TAUNTS[next % TAUNTS.length]);
-        return next;
-      });
+  const messages = [
+    "Nope.",
+    "Not yet.",
+    "You're too slow, Nirav.",
+    "Try harder.",
+    "Is that all?",
+    "Getting warmer...",
+    "Almost... not.",
+    "Maybe next time.",
+    "Concentrate!",
+    "One more try?"
+  ];
+
+  const handleMouseEnter = () => {
+    if (isFrozen) return;
+
+    if (attempts < 12) {
+      const newX = (Math.random() - 0.5) * 400;
+      const newY = (Math.random() - 0.5) * 400;
+      setPosition({ x: newX, y: newY });
+      setAttempts(a => a + 1);
+      setMessage(messages[Math.floor(Math.random() * messages.length)]);
+    } else {
+      setIsFrozen(true);
+      setMessage("Fine. You got me. Keep going.");
+    }
+  };
+
+  const handleClick = () => {
+    if (isFrozen) {
+      completeSection('button');
     }
   };
 
   return (
-    <section ref={containerRef} className="h-screen py-20 flex flex-col items-center justify-center bg-white border-t border-gray-50 overflow-hidden relative">
-      <h2 className="text-4xl md:text-5xl font-playfair mb-12 text-center">Almost done. Just click the button to continue.</h2>
-      <div className="relative w-full h-64 flex items-center justify-center">
-        <motion.button animate={{ x: pos.x, y: pos.y }} onMouseEnter={moveButton} onClick={() => { if (isFrozen) { setIsClicked(true); setTaunt("Keep going."); } }} className={cn("px-8 py-4 bg-accent text-white rounded-full text-xl font-bold shadow-xl", isFrozen && "animate-shake")}>{taunt}</motion.button>
+    <section className="h-screen bg-white flex flex-col items-center justify-center p-6 border-t border-gray-50 overflow-hidden relative">
+      <div className="max-w-2xl w-full text-center space-y-12">
+        <motion.h2
+          key={message}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-4xl md:text-5xl font-playfair text-gray-900 h-32 flex items-center justify-center"
+        >
+          {message}
+        </motion.h2>
+
+        <div className="h-64 flex items-center justify-center relative">
+          <motion.button
+            animate={{
+              x: position.x,
+              y: position.y,
+              rotate: isFrozen ? [0, -2, 2, -2, 0] : 0
+            }}
+            transition={{
+              type: "spring",
+              damping: 15,
+              stiffness: 150,
+              rotate: { repeat: isFrozen ? Infinity : 0, duration: 0.2 }
+            }}
+            onMouseEnter={handleMouseEnter}
+            onClick={handleClick}
+            className={cn(
+              "px-12 py-5 rounded-2xl font-bold text-lg transition-all shadow-xl",
+              isFrozen
+                ? "bg-accent text-white hover:scale-105 active:scale-95"
+                : "bg-white text-accent border-2 border-accent/20"
+            )}
+          >
+            Click Me
+          </motion.button>
+        </div>
       </div>
-      <AnimatePresence>{isClicked && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-12 text-2xl font-playfair text-accent">Fine. You got me. Keep going.</motion.div>}</AnimatePresence>
-      <style jsx global>{`@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } } .animate-shake { animation: shake 0.1s infinite; }`}</style>
+
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-widest text-gray-300">
+        Attempt Count: {attempts}
+      </div>
     </section>
   );
 };
+
+const cn = (...classes: any[]) => classes.filter(Boolean).join(' ');

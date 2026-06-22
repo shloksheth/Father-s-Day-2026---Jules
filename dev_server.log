@@ -1,0 +1,906 @@
+
+> web-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 1289ms
+
+○ Compiling / ...
+⨯ ReferenceError: AnimatePresence is not defined
+    at SlidingPuzzle (src/components/games/SlidingPuzzle.tsx:87:12)
+  85 |           </div>
+  86 |
+> 87 |           <AnimatePresence>
+     |            ^
+  88 |             {isSolved && (
+  89 |               <motion.div
+  90 |                 initial={{ opacity: 0 }} {
+  digest: '474812453'
+}
+ GET / 500 in 9.9s (next.js: 9.0s, application-code: 838ms)
+[browser] Uncaught ReferenceError: AnimatePresence is not defined
+    at SlidingPuzzle (src/components/games/SlidingPuzzle.tsx:87:12)
+    at Home (src/app/page.tsx:28:26)
+  85 |           </div>
+  86 |
+> 87 |           <AnimatePresence>
+     |            ^
+  88 |             {isSolved && (
+  89 |               <motion.div
+  90 |                 initial={{ opacity: 0 }}
+ GET / 200 in 110ms (next.js: 8ms, application-code: 102ms)
+ GET /images/gallery/photo1.jpg 404 in 902ms (next.js: 539ms, application-code: 363ms)
+ GET /images/gallery/photo4.jpg 404 in 881ms (next.js: 575ms, application-code: 307ms)
+ GET /images/gallery/photo6.jpg 404 in 881ms (next.js: 605ms, application-code: 275ms)
+ GET /images/gallery/photo5.jpg 404 in 882ms (next.js: 631ms, application-code: 251ms)
+ GET /images/gallery/photo2.jpg 404 in 907ms (next.js: 709ms, application-code: 197ms)
+ GET /images/gallery/photo3.jpg 404 in 897ms (next.js: 670ms, application-code: 227ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="src/page.tsx">
+        <SegmentTrieNode>
+        <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+          <Home params={Promise} searchParams={Promise}>
+            <main className="min-h-screen">
+              <AnimatePresence>
+              <div className="transition...">
+                <Navbar>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div id="gallery">
+                  <PhotoGallery>
+                    <section className="min-h-scre...">
+                      <div className="max-w-7xl ...">
+                        <div>
+                        <div className="grid grid-...">
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.07505024084887424deg)"
+-                               transform: "translateY(20px) rotate(2.66082deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-2.6741599546335264deg)"
+-                               transform: "translateY(20px) rotate(-1.62536deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.6383910714147625deg)"
+-                               transform: "translateY(20px) rotate(1.6434deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.5787214756646213deg)"
+-                               transform: "translateY(20px) rotate(1.15974deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-2.1376349349439483deg)"
+-                               transform: "translateY(20px) rotate(3.34118deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.3021262121456267deg)"
+-                               transform: "translateY(20px) rotate(-3.92292deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-2.5168289764212783deg)"
+-                               transform: "translateY(20px) rotate(1.07453deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.8816662240849826deg)"
+-                               transform: "translateY(20px) rotate(-1.97818deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.4233932630109427deg)"
+-                               transform: "translateY(20px) rotate(-2.72808deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.6142635763771072deg)"
+-                               transform: "translateY(20px) rotate(-1.12748deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.0344858438845108deg)"
+-                               transform: "translateY(20px) rotate(-3.89049deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.18004087320232287deg)"
+-                               transform: "translateY(20px) rotate(-1.32845deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                ...
+      ...
+
+ GET / 200 in 80ms (next.js: 6ms, application-code: 74ms)
+ GET /images/gallery/photo2.jpg 404 in 297ms (next.js: 40ms, application-code: 257ms)
+ GET /images/gallery/photo1.jpg 404 in 300ms (next.js: 18ms, application-code: 282ms)
+ GET /images/gallery/photo4.jpg 404 in 298ms (next.js: 113ms, application-code: 185ms)
+ GET /images/gallery/photo3.jpg 404 in 299ms (next.js: 90ms, application-code: 209ms)
+ GET /images/gallery/photo6.jpg 404 in 297ms (next.js: 150ms, application-code: 146ms)
+ GET /images/gallery/photo5.jpg 404 in 299ms (next.js: 132ms, application-code: 167ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="src/page.tsx">
+        <SegmentTrieNode>
+        <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+          <Home params={Promise} searchParams={Promise}>
+            <main className="min-h-screen">
+              <AnimatePresence>
+              <div className="transition...">
+                <Navbar>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div id="gallery">
+                  <PhotoGallery>
+                    <section className="min-h-scre...">
+                      <div className="max-w-7xl ...">
+                        <div>
+                        <div className="grid grid-...">
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.3280480982759348deg)"
+-                               transform: "translateY(20px) rotate(-2.79993deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.5185604659459404deg)"
+-                               transform: "translateY(20px) rotate(-3.41417deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(2.35852573987243deg)"
+-                               transform: "translateY(20px) rotate(-3.74714deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.9902190858985165deg)"
+-                               transform: "translateY(20px) rotate(1.69038deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.8808799600513746deg)"
+-                               transform: "translateY(20px) rotate(-1.2812deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.4990844899562141deg)"
+-                               transform: "translateY(20px) rotate(3.77914deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.9890749793295708deg)"
+-                               transform: "translateY(20px) rotate(-3.33099deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(2.3261936278673403deg)"
+-                               transform: "translateY(20px) rotate(1.20029deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-2.009773012296752deg)"
+-                               transform: "translateY(20px) rotate(-2.96182deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.2991833719822514deg)"
+-                               transform: "translateY(20px) rotate(-3.64969deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.2468313805597484deg)"
+-                               transform: "translateY(20px) rotate(-3.09773deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.933231919338633deg)"
+-                               transform: "translateY(20px) rotate(-0.237674deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                ...
+      ...
+
+ GET / 200 in 82ms (next.js: 5ms, application-code: 76ms)
+ GET /images/gallery/photo1.jpg 404 in 268ms (next.js: 12ms, application-code: 256ms)
+ GET /images/gallery/photo2.jpg 404 in 269ms (next.js: 21ms, application-code: 248ms)
+ GET /images/gallery/photo4.jpg 404 in 265ms (next.js: 80ms, application-code: 185ms)
+ GET /images/gallery/photo3.jpg 404 in 267ms (next.js: 58ms, application-code: 209ms)
+ GET /images/gallery/photo5.jpg 404 in 264ms (next.js: 133ms, application-code: 132ms)
+ GET /images/gallery/photo6.jpg 404 in 142ms (next.js: 74ms, application-code: 68ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="src/page.tsx">
+        <SegmentTrieNode>
+        <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+          <Home params={Promise} searchParams={Promise}>
+            <main className="min-h-screen">
+              <AnimatePresence>
+              <div className="transition...">
+                <Navbar>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div id="gallery">
+                  <PhotoGallery>
+                    <section className="min-h-scre...">
+                      <div className="max-w-7xl ...">
+                        <div>
+                        <div className="grid grid-...">
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.8249089702648238deg)"
+-                               transform: "translateY(20px) rotate(3.68102deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.3638291801276585deg)"
+-                               transform: "translateY(20px) rotate(1.197deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.37585830334350856deg)"
+-                               transform: "translateY(20px) rotate(2.72048deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.973991190266223deg)"
+-                               transform: "translateY(20px) rotate(-3.16915deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.019121946362025355deg)"
+-                               transform: "translateY(20px) rotate(-1.61415deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.7464773929510908deg)"
+-                               transform: "translateY(20px) rotate(0.37098deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.3890413889634834deg)"
+-                               transform: "translateY(20px) rotate(1.06036deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.8719181977816985deg)"
+-                               transform: "translateY(20px) rotate(-1.09162deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.4218001731156473deg)"
+-                               transform: "translateY(20px) rotate(0.497497deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.2036452441980323deg)"
+-                               transform: "translateY(20px) rotate(2.94198deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.172817126009998deg)"
+-                               transform: "translateY(20px) rotate(2.76711deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.750148107957626deg)"
+-                               transform: "translateY(20px) rotate(3.12034deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                ...
+      ...
+
+ GET / 200 in 69ms (next.js: 3ms, application-code: 65ms)
+ GET /images/gallery/photo1.jpg 404 in 290ms (next.js: 12ms, application-code: 279ms)
+ GET /images/gallery/photo2.jpg 404 in 294ms (next.js: 50ms, application-code: 245ms)
+ GET /images/gallery/photo3.jpg 404 in 293ms (next.js: 70ms, application-code: 223ms)
+ GET /images/gallery/photo4.jpg 404 in 299ms (next.js: 90ms, application-code: 209ms)
+ GET /images/gallery/photo5.jpg 404 in 157ms (next.js: 34ms, application-code: 123ms)
+ GET /images/gallery/photo6.jpg 404 in 158ms (next.js: 57ms, application-code: 101ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="src/page.tsx">
+        <SegmentTrieNode>
+        <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+          <Home params={Promise} searchParams={Promise}>
+            <main className="min-h-screen">
+              <AnimatePresence>
+              <div className="transition...">
+                <Navbar>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div id="gallery">
+                  <PhotoGallery>
+                    <section className="min-h-scre...">
+                      <div className="max-w-7xl ...">
+                        <div>
+                        <div className="grid grid-...">
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.4786204948940025deg)"
+-                               transform: "translateY(20px) rotate(-2.0933deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.205591946905181deg)"
+-                               transform: "translateY(20px) rotate(-0.335381deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.9759173627246405deg)"
+-                               transform: "translateY(20px) rotate(1.68627deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(2.2346236084271247deg)"
+-                               transform: "translateY(20px) rotate(2.91226deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.341015715541255deg)"
+-                               transform: "translateY(20px) rotate(0.472374deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.5302925056080241deg)"
+-                               transform: "translateY(20px) rotate(1.6393deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-2.3437723474498497deg)"
+-                               transform: "translateY(20px) rotate(0.75583deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.988154167238953deg)"
+-                               transform: "translateY(20px) rotate(-3.61708deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.8359014825421793deg)"
+-                               transform: "translateY(20px) rotate(2.7582deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.2697428496740812deg)"
+-                               transform: "translateY(20px) rotate(3.56272deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.1046436917139522deg)"
+-                               transform: "translateY(20px) rotate(-2.03678deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-2.542080311259763deg)"
+-                               transform: "translateY(20px) rotate(-0.778276deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                ...
+      ...
+
+ GET / 200 in 150ms (next.js: 8ms, application-code: 142ms)
+ GET /images/gallery/photo1.jpg 404 in 373ms (next.js: 20ms, application-code: 352ms)
+ GET /images/gallery/photo2.jpg 404 in 468ms (next.js: 93ms, application-code: 375ms)
+ GET /images/gallery/photo4.jpg 404 in 404ms (next.js: 80ms, application-code: 324ms)
+ GET /images/gallery/photo3.jpg 404 in 408ms (next.js: 39ms, application-code: 369ms)
+ GET /images/gallery/photo5.jpg 404 in 407ms (next.js: 168ms, application-code: 239ms)
+ GET /images/gallery/photo6.jpg 404 in 254ms (next.js: 120ms, application-code: 133ms)
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:{...}, ...}} segmentPath={[...]} ...>
+      <SegmentViewNode type="page" pagePath="src/page.tsx">
+        <SegmentTrieNode>
+        <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+          <Home params={Promise} searchParams={Promise}>
+            <main className="min-h-screen">
+              <AnimatePresence>
+              <div className="transition...">
+                <Navbar>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div>
+                <div id="gallery">
+                  <PhotoGallery>
+                    <section className="min-h-scre...">
+                      <div className="max-w-7xl ...">
+                        <div>
+                        <div className="grid grid-...">
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-3.0058216855113793deg)"
+-                               transform: "translateY(20px) rotate(-2.84157deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.6076441406226101deg)"
+-                               transform: "translateY(20px) rotate(1.11124deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.7584233671549754deg)"
+-                               transform: "translateY(20px) rotate(2.08028deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.4232070822860017deg)"
+-                               transform: "translateY(20px) rotate(-0.511501deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.8385631990842475deg)"
+-                               transform: "translateY(20px) rotate(-0.286474deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(2.0144789895897572deg)"
+-                               transform: "translateY(20px) rotate(-1.96317deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-1.4922584465911566deg)"
+-                               transform: "translateY(20px) rotate(3.72396deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(3.754665285879022deg)"
+-                               transform: "translateY(20px) rotate(2.48954deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(0.1742719460811033deg)"
+-                               transform: "translateY(20px) rotate(3.75725deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.2625716024786584deg)"
+-                               transform: "translateY(20px) rotate(-2.12227deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(1.444101775751851deg)"
+-                               transform: "translateY(20px) rotate(2.76803deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                          <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true}} ...>
+                            <div
+                              className="group relative"
+                              style={{
++                               opacity: 0
+-                               opacity: "0"
++                               transform: "translateY(20px) rotate(-0.1280910704054472deg)"
+-                               transform: "translateY(20px) rotate(-0.239332deg)"
+                              }}
+                              ref={function useMotionRef.useCallback}
+                            >
+                ...
+      ...

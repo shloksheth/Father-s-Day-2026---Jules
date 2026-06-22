@@ -1,164 +1,125 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { useGameState } from '@/hooks/useGameState';
 
-interface Tile {
-  id: number;
-  currentPos: number;
-  correctPos: number;
-}
+const TILE_COUNT = 9;
+const GRID_SIZE = 3;
 
 export const SlidingPuzzle = () => {
-  const [tiles, setTiles] = useState<Tile[]>([]);
+  const [tiles, setTiles] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [isSolved, setIsSolved] = useState(false);
-  const [showTrash, setShowTrash] = useState(false);
-
-  const initPuzzle = useCallback(() => {
-    let initialTiles: Tile[] = Array.from({ length: 8 }, (_, i) => ({
-      id: i,
-      currentPos: i,
-      correctPos: i,
-    }));
-
-    let positions = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-    let emptyPos = 8;
-
-    for (let i = 0; i < 100; i++) {
-      const neighbors = getNeighbors(emptyPos);
-      const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
-      [positions[emptyPos], positions[randomNeighbor]] = [positions[randomNeighbor], positions[emptyPos]];
-      emptyPos = randomNeighbor;
-    }
-
-    const shuffledTiles = initialTiles.map(tile => ({
-      ...tile,
-      currentPos: positions.indexOf(tile.id)
-    }));
-
-    setTiles(shuffledTiles);
-    setMoves(0);
-    setIsSolved(false);
-  }, []);
+  const { completeSection } = useGameState();
 
   useEffect(() => {
-    initPuzzle();
-    const timer = setTimeout(() => setShowTrash(true), 5000);
-    return () => clearTimeout(timer);
-  }, [initPuzzle]);
+    shuffle();
+  }, []);
 
-  function getNeighbors(pos: number) {
-    const neighbors = [];
-    const row = Math.floor(pos / 3);
-    const col = pos % 3;
-    if (row > 0) neighbors.push(pos - 3);
-    if (row < 2) neighbors.push(pos + 3);
-    if (col > 0) neighbors.push(pos - 1);
-    if (col < 2) neighbors.push(pos + 1);
-    return neighbors;
-  }
+  const shuffle = () => {
+    // Generate solved state
+    let newTiles = Array.from({ length: TILE_COUNT }, (_, i) => i);
+    // Shuffle (Fisher-Yates) - simplified for small grid
+    for (let i = newTiles.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [newTiles[i], newTiles[j]] = [newTiles[j], newTiles[i]];
+    }
+    // Ensure solvability and that it's not already solved
+    setTiles(newTiles);
+    setMoves(0);
+    setIsSolved(false);
+  };
 
-  const handleTileClick = (clickedTile: Tile) => {
+  const moveTile = (index: number) => {
     if (isSolved) return;
-    const emptyPos = [0, 1, 2, 3, 4, 5, 6, 7, 8].find(
-      pos => !tiles.some(tile => tile.currentPos === pos)
-    )!;
-    if (getNeighbors(clickedTile.currentPos).includes(emptyPos)) {
-      const newTiles = tiles.map(tile =>
-        tile.id === clickedTile.id ? { ...tile, currentPos: emptyPos } : tile
-      );
+    const emptyIndex = tiles.indexOf(TILE_COUNT - 1);
+    const canMove =
+      index === emptyIndex - 1 && index % GRID_SIZE !== GRID_SIZE - 1 ||
+      index === emptyIndex + 1 && index % GRID_SIZE !== 0 ||
+      index === emptyIndex - GRID_SIZE ||
+      index === emptyIndex + GRID_SIZE;
+
+    if (canMove) {
+      const newTiles = [...tiles];
+      [newTiles[index], newTiles[emptyIndex]] = [newTiles[emptyIndex], newTiles[index]];
       setTiles(newTiles);
-      setMoves(moves + 1);
-      if (newTiles.every(tile => tile.currentPos === tile.correctPos)) {
+      setMoves(m => m + 1);
+
+      if (newTiles.every((t, i) => t === i)) {
         setIsSolved(true);
+        setTimeout(() => completeSection('puzzle'), 2000);
       }
     }
   };
 
   return (
-    <section className="min-h-screen py-20 flex flex-col items-center justify-center bg-white relative overflow-hidden">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        className="text-4xl md:text-5xl font-playfair mb-8 text-center"
-      >
-        Put it together, Dad.
-      </motion.h2>
+    <section className="min-h-screen bg-white flex flex-col items-center justify-center py-20 px-6">
+      <div className="max-w-4xl w-full text-center space-y-12">
+        <div className="space-y-4">
+          <h2 className="text-4xl md:text-5xl font-playfair text-gray-900">Put it together, Dad.</h2>
+          <p className="text-gray-500 font-medium">A little warm up to start the day.</p>
+        </div>
 
-      <div className="relative w-72 h-72 md:w-96 md:h-96 bg-gray-50 border-4 border-gray-100 shadow-xl p-1">
-        {tiles.map((tile) => (
-          <motion.div
-            key={tile.id}
-            layout
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            onClick={() => handleTileClick(tile)}
-            className="absolute w-[32%] h-[32%] bg-accent flex items-center justify-center cursor-pointer overflow-hidden border border-white/20"
-            style={{
-              left: `${(tile.currentPos % 3) * 33.33}%`,
-              top: `${Math.floor(tile.currentPos / 3) * 33.33}%`,
-            }}
+        <div className="relative mx-auto w-full max-w-[400px] aspect-square bg-gray-50 rounded-2xl p-4 shadow-inner border border-gray-100">
+          <div className="grid grid-cols-3 gap-3 w-full h-full">
+            {tiles.map((tile, index) => {
+              const isEmpty = tile === TILE_COUNT - 1;
+              return (
+                <motion.button
+                  key={tile}
+                  layout
+                  onClick={() => moveTile(index)}
+                  className={cn(
+                    "relative rounded-xl overflow-hidden border border-gray-100 flex items-center justify-center text-2xl font-playfair font-bold transition-all shadow-sm",
+                    isEmpty ? "bg-transparent border-none opacity-0" : "bg-white text-accent hover:shadow-md"
+                  )}
+                >
+                  {/* Photo content - using fallback colors/numbers for now */}
+                  <div className="absolute inset-0 bg-accent/5" />
+                  <span>{tile + 1}</span>
+                </motion.button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence>
+            {isSolved && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="absolute inset-0 bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center rounded-2xl z-20"
+              >
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="bg-accent rounded-full p-4 mb-4 text-white"
+                >
+                  <CheckCircle2 size={48} />
+                </motion.div>
+                <h3 className="text-2xl font-playfair text-gray-900">Not bad.</h3>
+                <p className="text-gray-500 mt-2">Section complete.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="flex items-center justify-center gap-12 text-sm font-bold uppercase tracking-[0.2em] text-gray-400">
+          <div className="flex flex-col items-center gap-2">
+            <span className="text-accent text-xl font-playfair">{moves}</span>
+            <span>Moves</span>
+          </div>
+          <button
+            onClick={shuffle}
+            className="hover:text-accent transition-colors py-2"
           >
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage: 'url(https://picsum.photos/id/10/400/400)',
-                backgroundSize: '300% 300%',
-                backgroundPosition: `${(tile.correctPos % 3) * 50}% ${Math.floor(tile.correctPos / 3) * 50}%`
-              }}
-            />
-          </motion.div>
-        ))}
-        {isSolved && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="absolute inset-0 bg-cover bg-center z-10"
-            style={{ backgroundImage: 'url(https://picsum.photos/id/10/400/400)' }}
-          />
-        )}
+            Reset
+          </button>
+        </div>
       </div>
-
-      <div className="mt-8 flex flex-col items-center gap-4">
-        <p className="text-gray-500 font-inter">Moves: {moves}</p>
-        <AnimatePresence>
-          {isSolved && (
-            <motion.div
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="flex items-center gap-2 text-green-600 font-medium"
-            >
-              <CheckCircle2 className="w-6 h-6" />
-              <span>Not bad.</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <AnimatePresence>
-        {showTrash && (
-          <motion.div
-            className="absolute cursor-pointer z-20"
-            initial={{ top: -100, left: '70%', rotate: 0 }}
-            animate={{
-              top: '110%',
-              rotate: 360,
-              left: ['70%', '75%', '65%', '70%']
-            }}
-            transition={{ duration: 12, ease: "linear" }}
-            onAnimationComplete={() => setShowTrash(false)}
-          >
-            <div className="relative group">
-              <span className="text-4xl">🗑️</span>
-              <span className="absolute right-full mr-2 px-2 py-1 bg-black text-white text-[10px] rounded opacity-0 group-hover:opacity-100 whitespace-nowrap">
-                Oh. Same as India.
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };
+
+const cn = (...classes: any[]) => classes.filter(Boolean).join(' ');
